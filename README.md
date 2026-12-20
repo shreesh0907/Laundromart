@@ -1,47 +1,51 @@
-🧺 Laundry Service Web Application
-A fully functional laundry service web application that allows users to browse services, add items to a cart, view total cost, and book a service with email confirmation — built using HTML, CSS, and Vanilla JavaScript.
+# Laundromart
 
-✨ Features
+A laundry-service booking interface built with HTML, CSS and vanilla JavaScript. Visitors can select services, review a running total and submit booking details through EmailJS.
 
-🛒 Interactive Cart System
+## Features
 
-Add / remove laundry services dynamically
-Auto-updated serial numbers and total amount
-“Book Now” disabled until items are added
+- Service selection with add/remove interactions
+- Dynamic cart rows and serial numbering
+- Automatic total calculation
+- Booking form with client-side feedback states
+- EmailJS integration for booking confirmation
+- Responsive layout and custom service imagery
 
-📧 Email Booking Confirmation
+## Tech stack
 
-Integrated with EmailJS
-Sends booking details (services + total) to user’s email
-Real-time UI feedback: Sending, Success, Error
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- EmailJS
 
-🧠 Smart UI States
+## Project structure
 
-Empty cart message
-Disabled submit button when cart is empty
-Instant feedback without page reloads
+```text
+Laundromart/
+├── images/
+├── index.html
+├── script.js
+├── style.css
+└── README.md
+```
 
-🎨 Responsive & Clean UI
+## Run locally
 
-Flexbox-based layout
-Consistent styling and reusable components
-Beginner-friendly, readable code structure
+```bash
+git clone https://github.com/shreesh0907/Laundromart.git
+cd Laundromart
+```
 
-🛠️ Tech Stack
+Open `index.html` in a browser, or use VS Code Live Server.
 
-HTML5 – Semantic structure
-CSS3 – Flexbox, responsive design
+## Configuration
 
-📌 Future Improvements
+The booking flow uses EmailJS from the browser. Confirm that the EmailJS SDK is loaded in the page and that the service, template and public-key configuration match the account before testing live email delivery. Never place private service credentials in client-side code.
 
-Convert to React
-Backend integration (Node.js + MongoDB)
-User authentication
-Payment gateway integration
-Admin dashboard for orders
+## Development notes
 
--- SHREESH PANDEY
-MERN Stack Dev
-JavaScript (Vanilla) – DOM manipulation, state management
+The cart and total are maintained in `script.js`. After a successful booking, the interface should clear both the visible cart and its internal row references so the next booking starts with a clean state.
 
-EmailJS – Client-side email sending
+---
+
+A frontend project by Shreesh Pandey.
