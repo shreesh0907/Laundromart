@@ -276,3 +276,18 @@ if (submitBtn.disabled) return;
       updateCartUI();
     });
 });
+
+
+// The newsletter is a front-end demo until a mailing-list service is connected.
+const newsletterForm = document.getElementById("newsletterForm");
+const newsletterMessage = document.getElementById("newsletterMessage");
+
+if (newsletterForm && newsletterMessage) {
+  newsletterForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = newsletterForm.elements.name.value.trim();
+    newsletterMessage.textContent = `Thanks, ${name.split(" ")[0] || "there"}. Newsletter signup is a demo and your details have not been saved.`;
+    newsletterMessage.hidden = false;
+    newsletterForm.reset();
+  });
+}
