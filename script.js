@@ -222,14 +222,19 @@ if (submitBtn.disabled) return;
     total: `₹${totalam}`
   };
 
+  if (!window.emailjs || typeof window.emailjs.send !== "function") {
+    errorMsg.style.display = "block";
+    return;
+  }
+
   successmsg.style.display = "none";
   errorMsg.style.display = "none";
   sendingMsg.style.display = "block";
   submitBtn.disabled = true;
   submitBtn.value = "Sending...";
 
-  emailjs
-    .send("service_lbj1cxb", "template_7gbf5tc", templateParams)
+  Promise.resolve()
+    .then(() => window.emailjs.send("service_lbj1cxb", "template_7gbf5tc", templateParams))
     .then(() => {
       sendingMsg.style.display = "none";
       successmsg.style.display = "block";
@@ -237,12 +242,12 @@ if (submitBtn.disabled) return;
     table.innerHTML = '<tr><th>S.No</th><th>Service</th><th>Price</th></tr>';
     totalam = 0;
     total.textContent = totalam;
-    dryRow != null; 
-    washRow != null;
-    ironRow != null;
-    stainRow != null;
-    leatherRow != null;
-    weddingRow != null;
+    dryRow = null; 
+    washRow = null;
+    ironRow = null;
+    stainRow = null;
+    leatherRow = null;
+    weddingRow = null;
     dryBtn.textContent = "Add Item ➕";
     dryBtn.style.backgroundColor = "rgb(165, 196, 227)";
     washBtn.textContent = "Add Item ➕";
@@ -267,6 +272,7 @@ if (submitBtn.disabled) return;
       errorMsg.style.display = "block";
     })
     .finally(() => {
-      submitBtn.disabled = false;
       submitBtn.value = "Book Now";
-    })})
+      updateCartUI();
+    });
+});

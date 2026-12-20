@@ -185,7 +185,9 @@
 </section>
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script>
-  emailjs.init("9GwuP4V3y_rWggxcX");
+  if (window.emailjs) {
+    window.emailjs.init({ publicKey: "9GwuP4V3y_rWggxcX" });
+  }
 </script>
 <script src="script.js"></script>
 </body>
