@@ -1,6 +1,14 @@
+<div align="center">
+
 # Laundromart
 
-A laundry-service booking interface built with HTML, CSS and vanilla JavaScript. Visitors can select services, review a running total and submit booking details through EmailJS.
+**A laundry booking experience with interactive services and live totals.**
+
+<img src="https://img.shields.io/badge/HTML5-111827?style=flat-square&labelColor=1f2937" alt="HTML5"/> <img src="https://img.shields.io/badge/CSS3-111827?style=flat-square&labelColor=1f2937" alt="CSS3"/> <img src="https://img.shields.io/badge/JavaScript-111827?style=flat-square&labelColor=1f2937" alt="JavaScript"/> <img src="https://img.shields.io/badge/EmailJS-111827?style=flat-square&labelColor=1f2937" alt="EmailJS"/>
+
+</div>
+
+---
 
 ## Features
 
@@ -49,3 +57,4 @@ The cart and total are maintained in `script.js`. After a successful booking, th
 ---
 
 A frontend project by Shreesh Pandey.
+
